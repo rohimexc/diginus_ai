@@ -1,0 +1,275 @@
+:root {
+    --primary: #162660;   
+    --secondary: #64adcd; 
+    --accent: #D0E6FD;
+    --dark-slate: #1e293b;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+#chat-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    /* Gunakan warna variabel Anda */
+    background: linear-gradient(135deg, #162660, #64adcd); 
+    color: white !important; /* Memaksa icon menjadi putih */
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 9999; /* Pastikan berada paling atas */
+    box-shadow: 0 10px 20px rgba(22, 38, 96, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* Pastikan icon di dalamnya tidak tersembunyi */
+#chat-toggle i {
+    display: inline-block;
+    line-height: 1;
+}
+
+#chat-toggle:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 10px 20px rgba(22, 38, 96, 0.3);
+}
+
+/* Chat Container */
+#chat-container {
+    position: fixed;
+    bottom: 110px;
+    right: 30px;
+    width: 850px; /* Lebih lebar untuk multi-session */
+    max-width: 90vw;
+    height: 600px;
+    max-height: 80vh;
+    background: white;
+    border-radius: 24px;
+    z-index: 9998;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+#chat-container.hidden {
+    display: none !important;
+}
+
+/* Sidebar */
+#chat-sidebar {
+    background-color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+.session-item {
+    padding: 12px;
+    margin: 4px 0;
+    border-radius: 12px;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+    border: 1px solid transparent;
+}
+
+.session-item:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.session-item.active {
+    background: var(--secondary);
+    color: white;
+    font-weight: 600;
+}
+
+/* Main Chat UI */
+#chat-header {
+    background-color: var(--primary);
+    color: white;
+}
+
+.avatar-circle {
+    width: 35px;
+    height: 35px;
+    background: var(--secondary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+#chat-messages {
+    background-color: #f8fafc;
+    scrollbar-width: thin;
+}
+
+/* Bubbles */
+.message {
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 85%;
+    word-wrap: break-word;
+}
+
+.message.user {
+    background-color: var(--primary);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.message.ai {
+    background-color: white;
+    color: var(--dark-slate);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    white-space: pre-wrap;
+}
+
+/* Animations */
+.animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsivitas Mobile */
+@media (max-width: 768px) {
+    #chat-container {
+        width: 100vw;
+        height: 100vh;
+        bottom: 0;
+        right: 0;
+        border-radius: 0;
+        max-height: 100vh;
+    }
+}
+
+#chat-messages {
+    flex-grow: 1; /* Mengambil sisa ruang antara header dan input */
+    height: 0;    /* Trik CSS agar flex child bisa scroll secara internal */
+    padding: 20px;
+    overflow-y: auto; /* Mengaktifkan scroll vertikal */
+    display: flex;
+    flex-direction: column;
+    background-color: #f8fafc;
+    scroll-behavior: smooth; /* Agar scroll terasa halus */
+}
+
+/* Mempercantik tampilan scrollbar (khusus Chrome/Edge/Safari) */
+#chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chat-messages::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* Memastikan area input tetap di bawah dan tidak ikut ter-scroll */
+#chat-input-form {
+    flex-shrink: 0; /* Mencegah form input menciut */
+    background: white;
+}
+
+.message.ai p {
+    margin-bottom: 8px;
+}
+
+.message.ai ul, .message.ai ol {
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+.message.ai code {
+    background: #f1f5f9;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #e11d48;
+}
+
+/* Style untuk blok kode (seperti rumus Excel) */
+.message.ai pre {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 10px 0;
+}
+
+.message.ai pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* Memastikan teks tidak menempel ke tepi */
+.message {
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+/* Menghilangkan spasi putih manual karena sudah dihandle marked */
+.message.ai {
+    white-space: normal !important; 
+}
+
+/* Merapikan elemen di dalam bubble AI */
+.message.ai p:last-child {
+    margin-bottom: 0;
+}
+
+.message.ai ul, .message.ai ol {
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.message.ai li {
+    margin-bottom: 0.25rem;
+}
+
+/* Mempercantik tampilan teks tebal */
+.message.ai strong {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Style untuk inline code (seperti rumus di tengah kalimat) */
+.message.ai code:not(pre code) {
+    background: var(--accent);
+    color: var(--primary);
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+#chat-toggle{
+    width: 60px;
+    height: 60px;
+    background: #0d6efd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+#chat-toggle img{
+    width: 100%;
+}
